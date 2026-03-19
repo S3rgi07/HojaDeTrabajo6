@@ -44,7 +44,7 @@ public class ControladorTienda {
             coleccionUsuario.put(producto, coleccionUsuario.getOrDefault(producto, 0) + 1);
             System.out.println("Producto agregado con éxito.");
         } else {
-            System.out.println("Error: El producto no se encuentra disponible en el inventario."); //
+            System.out.println("Error: El producto no se encuentra disponible en el inventario.");
         }
     }
 
@@ -59,22 +59,27 @@ public class ControladorTienda {
 
     // Operación 3: Mostrar colección del usuario
     public void mostrarColeccionUsuario() {
+        if (coleccionUsuario.isEmpty()) {
+            System.out.println("Tu colección está vacía. Agrega productos primero.");
+            return;
+        }
         for (Map.Entry<String, Integer> entry : coleccionUsuario.entrySet()) {
             String producto = entry.getKey();
             String categoria = inventarioGeneral.get(producto);
-            System.out.println(
-                    "Categoría: " + categoria + " | Producto: " + producto + " | Cantidad: " + entry.getValue());
+            System.out.println("Categoría: " + categoria + " | Producto: " + producto + " | Cantidad: " + entry.getValue());
         }
     }
 
     // Operación 4: Mostrar colección del usuario ordenada por categoría
     public void mostrarColeccionOrdenada() {
+        if (coleccionUsuario.isEmpty()) {
+            System.out.println("Tu colección está vacía. Agrega productos primero.");
+            return;
+        }
         List<Map.Entry<String, Integer>> lista = new ArrayList<>(coleccionUsuario.entrySet());
         lista.sort(Comparator.comparing(e -> inventarioGeneral.get(e.getKey())));
-
         for (Map.Entry<String, Integer> entry : lista) {
-            System.out.println("Categoría: " + inventarioGeneral.get(entry.getKey()) + " | Producto: " + entry.getKey()
-                    + " | Cantidad: " + entry.getValue());
+            System.out.println("Categoría: " + inventarioGeneral.get(entry.getKey()) + " | Producto: " + entry.getKey() + " | Cantidad: " + entry.getValue());
         }
     }
 
