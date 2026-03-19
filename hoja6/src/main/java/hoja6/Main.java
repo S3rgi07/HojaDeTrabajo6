@@ -14,17 +14,18 @@ public class Main {
         scanner.nextLine();
 
         ControladorTienda tienda = new ControladorTienda(tipoMapa);
-        tienda.cargarInventario("ListadoProducto.txt");
+        tienda.cargarInventario("inventario.txt");
+        System.out.println("Inventario cargado correctamente");
 
         int opcion = 0;
         while (opcion != 7) {
             System.out.println("\n--- MENÚ ---");
-            System.out.println("1. Agregar un producto a la colección"); // [cite: 31]
-            System.out.println("2. Mostrar la categoría de un producto"); // [cite: 34]
-            System.out.println("3. Mostrar datos de la colección"); // [cite: 35]
-            System.out.println("4. Mostrar colección ordenada por categoría"); // [cite: 36]
-            System.out.println("5. Mostrar todo el inventario"); // [cite: 37]
-            System.out.println("6. Mostrar inventario ordenado por categoría"); // [cite: 38]
+            System.out.println("1. Agregar un producto a la colección");
+            System.out.println("2. Mostrar la categoría de un producto");
+            System.out.println("3. Mostrar datos de la colección");
+            System.out.println("4. Mostrar colección ordenada por categoría");
+            System.out.println("5. Mostrar todo el inventario");
+            System.out.println("6. Mostrar inventario ordenado por categoría");
             System.out.println("7. Salir");
             System.out.print("Ingrese una opción: ");
 
